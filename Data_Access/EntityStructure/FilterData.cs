@@ -212,6 +212,16 @@ namespace APPCORE
 			};
 		}
 	}
+
+	public class PaginateData
+	{
+		public List<String?>? Values { get; set; }
+
+		public static PaginateData Paginate(int value, int value2)
+		{
+			return new PaginateData { Values = new List<string?> { value.ToString(), value2.ToString() } };
+		}
+	}
 	public class OrdeData
 	{
 		public string? PropName { get; set; }

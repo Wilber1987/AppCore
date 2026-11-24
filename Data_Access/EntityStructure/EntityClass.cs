@@ -7,8 +7,7 @@ namespace APPCORE;
 
 public abstract class EntityClass : TransactionalClass
 {
-    private List<FilterData>? filters;
-
+    private List<FilterData> filters = [];
     public List<FilterData> filterData
     {
         get
@@ -128,6 +127,39 @@ public abstract class EntityClass : TransactionalClass
             return Data ?? new List<T>();
         }
     }
+
+    public PaginatedDataResponse SimpleGetPaginated<T>(SearchData? pageData)
+    {
+        using (var conn = MDataMapper?.GDatos.CrearConexion(MDataMapper?.GDatos?.ConexionString ?? ""))
+        {
+            
+            conn?.Open();
+            this.SetSqlConnection(conn);
+            
+            int count = MDataMapper?.Count(this) ?? 0;
+
+            int paginaActual = 1;
+
+            if (pageData != null)
+            {
+                paginaActual = (pageData.First / pageData.Max) + 1;
+                filters.Add(FilterData.Paginate(
+                    pageData.First,
+                    pageData.Max
+                ));
+            }
+            var Data = MDataMapper?.TakeList<T>(this, "", true);
+            PaginatedDataResponse searchDataResponse = new()
+            {
+                Count = count,
+                Page = paginaActual,
+                Data = Data ?? new List<T>()
+            };
+            
+            return searchDataResponse;
+        }
+    }
+
 
     public object? Save(bool fullInsert = true)
     {

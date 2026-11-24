@@ -69,7 +69,7 @@ namespace APPCORE.BDCore.Implementations
 			DeleteInnecesaryCharacters(CondSQL, ref CondicionString, ref Columns);
 
 			FilterData? filterLimit = filterData?.Find(f => f.FilterType?.ToLower().Contains("limit") == true);
-			FilterData? filterPaginated = filterData?.Find(f => f.FilterType?.ToLower().Contains("paginated") == true);
+			FilterData? filterPaginated = filterData?.Find(f => f.FilterType?.ToLower().Contains("paginate") == true);
 
 			if (hasIsDeleted)
 			{
@@ -93,9 +93,9 @@ namespace APPCORE.BDCore.Implementations
 
 			if (filterPaginated != null)
 			{
-				int pageNum = Convert.ToInt32(filterPaginated.Values?[0] ?? "0");
+				int first = Convert.ToInt32(filterPaginated.Values?[0] ?? "0");
 				int pageSize = Convert.ToInt32(filterPaginated.Values?[1] ?? "0");
-				queryString += $" OFFSET {(pageNum - 1) * pageSize} ROWS FETCH NEXT {pageSize} ROWS ONLY";
+				queryString += $" OFFSET {first } ROWS FETCH NEXT {pageSize} ROWS ONLY";
 			}
 
 			string queryStringCount = $" SELECT count(*) FROM {entityProps[0].TABLE_SCHEMA}.{_type.Name} as {tableAlias} {CondicionString} {CondSQL};";

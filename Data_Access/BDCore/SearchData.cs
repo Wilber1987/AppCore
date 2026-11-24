@@ -1,6 +1,6 @@
 namespace APPCORE;
 public class SearchData
 {
-    public int first { get; set; }
-    public int max { get; set; }
+    public int First { get; set; }
+    public int Max { get; set; }
 }

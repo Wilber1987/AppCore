@@ -22,7 +22,7 @@ namespace APPCORE
             this.message = message;
             this.value = value;
         }
-         public ResponseService(int? status, string? message, string? value, object? body)
+        public ResponseService(int? status, string? message, string? value, object? body)
         {
             this.status = status;
             this.message = message;
