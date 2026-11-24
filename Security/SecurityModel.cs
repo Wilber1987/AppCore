@@ -99,7 +99,7 @@ namespace APPCORE.Security
 			}
 			return null;
 		}
-		public object SaveUser(string identity)
+		public ResponseService SaveUser(string identity)
 		{
 			if (!AuthNetCore.HavePermission(Permissions.ADMINISTRAR_USUARIOS.ToString(), identity))
 			{
@@ -118,7 +118,7 @@ namespace APPCORE.Security
 
 		
 
-		public object Save_User(Tbl_Profile? tbl_Profile)
+		public ResponseService Save_User(Tbl_Profile? tbl_Profile)
 		{
 			try
 			{
@@ -131,7 +131,7 @@ namespace APPCORE.Security
 			}
 		}
 
-		public object DoSaveUser(Tbl_Profile? tbl_Profile)
+		public ResponseService DoSaveUser(Tbl_Profile? tbl_Profile)
 		{
 			Security_Users? thisUser = null;
 			if (Id_User != null)
