@@ -116,7 +116,8 @@ namespace APPCORE.Services
 					// use the access token
 					var oauth2 = new SaslMechanismOAuth2(mailConfig.USERNAME, AccessToken.Access_token);
 					client.Authenticate(oauth2);
-					client.Send(message);
+					//todo envio de mensaje nos e reconoce en net10
+					//client.Send(message);
 					client.Disconnect(true);
 				}
 				return true;
