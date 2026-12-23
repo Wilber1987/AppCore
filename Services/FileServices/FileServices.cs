@@ -165,10 +165,10 @@ namespace APPCORE.Services
 			using (MemoryStream memoryStream = new MemoryStream())
 			{	//TODO REVIDAR ESTO			
 				// Obtener los bytes del PDF
-				//byte[] pdfBytes =  //PdfService.ConvertHtmlToPdf(htmlString);
+				byte[] pdfBytes =  PdfService.ConvertHtmlToPdf(htmlString);
 
 				// Codificar el PDF en base64
-				//string base64EncodedPdf = Convert.ToBase64String(pdfBytes);
+				string base64EncodedPdf = Convert.ToBase64String(pdfBytes);
 
 				// Mostrar la cadena codificada en base64
 				//Console.WriteLine("PDF codificado en base64:");
