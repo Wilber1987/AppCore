@@ -49,7 +49,7 @@ public class MySQLConnection
     string BDNAME,
     int Port = 3306)
     {
-        string userSQLConexion = $"Server={MySQLServer};Port={Port};User ID={SGBD_USER};Password={SWGBD_PASSWORD};Database={BDNAME};SslMode=None;";
+        string userSQLConexion = $"Server={MySQLServer};Port={Port};User ID={SGBD_USER};Password={SWGBD_PASSWORD};Database={BDNAME};SslMode=Disabled;";
         WDataMapper mapper = new WDataMapper(new MySqlGDatos(userSQLConexion), new MySQLQueryBuilder());
         mapper.GDatos.Database = BDNAME;
         mapper.GDatos.GetSqlType = SqlEnumType.MYSQL;

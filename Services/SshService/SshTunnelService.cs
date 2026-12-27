@@ -32,6 +32,13 @@ public class SshTunnelService
         var _sshClient = new SshClient(host, port, username, password);
         return _sshClient;
     }
+    public ForwardedPortLocal GetForwardedPort(string connectionName, SshClient _sshClient)
+    {
+        var mysqlSettings = _configuration.GetSection($"ConnectionStrings:MySQLConnection{connectionName}");
+        var localPort = int.Parse(mysqlSettings["Port"]);
+        return GetForwardedPort(connectionName, _sshClient, localPort);
+    }
+
     public ForwardedPortLocal GetForwardedPort(string connectionName, SshClient _sshClient, int localPort)
     {
         var mysqlSettings = _configuration.GetSection($"ConnectionStrings:MySQLConnection{connectionName}");
