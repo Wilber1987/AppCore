@@ -33,5 +33,10 @@ namespace APPCORE
         public string? message { get; set; }
         public string? value { get; set; }
         public object? body { get; set; }
+
+        public bool IsSuccess()
+        {
+            return status == 200;
+        }
     }
 }

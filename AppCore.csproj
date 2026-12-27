@@ -28,7 +28,7 @@
 		<PackageReference Include="itext7" Version="9.8.0" />
 		<PackageReference Include="itext7.pdfhtml" Version="6.3.4" />
 		<PackageReference Include="itext7.bouncy-castle-adapter" Version="9.8.0" />
-		<PackageReference Include="WkHtmlToPdf.NetCore" Version="3.0.2" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
 	</ItemGroup>
 
 </Project>
