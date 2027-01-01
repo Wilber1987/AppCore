@@ -24,7 +24,7 @@ public abstract class EntityClass : TransactionalClass
         }
     }
 
-    public List<OrdeData>? orderData { get; set; }
+    public List<OrdeData> orderData { get; set; } = [];
 
     // ==================== MÉTODOS SÍNCRONOS (EXISTENTES - SIN CAMBIOS) ====================
 
